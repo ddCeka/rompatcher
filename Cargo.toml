@@ -18,6 +18,7 @@ repository = "https://github.com/ddCeka/rompatcher"
 # Shared dependencies across crates
 thiserror = "2.0"
 anyhow = "1.0"
+openssl = { version = "0.10", features = ["vendored"] }
 
 [profile.release]
 # Size optimization for release builds

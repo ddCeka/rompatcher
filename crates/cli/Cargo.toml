@@ -28,6 +28,7 @@ env_logger = "0.11"
 default = ["validation", "retroachievements"]
 validation = ["rompatcher-features/validation"]
 retroachievements = ["rompatcher-features/retroachievements"]
+vendored-tls = ["rompatcher-features/vendored-tls"]
 
 [dev-dependencies]
 divan = "0.1"
