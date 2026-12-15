@@ -1,9 +1,6 @@
-[![Rust 2024](https://img.shields.io/badge/rust-1.94-orange?logo=rust)](https://www.rust-lang.org/)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-282%20passing-success)](crates/)
-[![Safe Rust](https://img.shields.io/badge/unsafe-0%25-success)](crates/)
+## rompatcher
 
-**rompatcher** is a fast, safe ROM patcher written in Rust. It applies patches to ROM files with automatic format detection and optional checksum verification.
+**rompatcher** is a fast, console ROM patcher written in Rust. It applies patches to ROM files with automatic format detection and optional checksum verification.
 
 ## Installation
 
@@ -96,16 +93,6 @@ rompatcher/
 │   └── cli/        # Binary entry point
 ```
 
-Each format implements the `PatchFormat` trait:
-
-```rust
-pub trait PatchFormat {
-    fn can_handle(data: &[u8]) -> bool;
-    fn apply(&self, rom: &mut Vec<u8>, patch: &[u8]) -> Result<()>;
-    fn metadata(patch: &[u8]) -> Result<PatchMetadata>;
-    fn validate(patch: &[u8]) -> Result<()>;
-}
-```
 
 ## Performance
 
@@ -117,17 +104,7 @@ pub trait PatchFormat {
 | PPF | ~32us | PlayStation |
 | xdelta | ~32ms | Complex VCDIFF |
 
-Binary size: **1.4MB** (static, LTO-optimized)
-
-## Development
-
-```bash
-just build    # Release build
-just test     # Run 282 tests
-just clippy   # Lint (strict)
-just bench    # Benchmarks
-```
 
 ## License
 
-MIT OR Apache-2.0
+[MIT License](LICENSE)
