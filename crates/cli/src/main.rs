@@ -64,17 +64,12 @@ fn main() -> Result<()> {
     // Initialize logger based on verbose level
     utils::logging::init(cli.verbose);
 
-    let only_modes: Vec<OnlyModeLib> =
-        cli.only.into_iter().map(|m| m.into()).collect();
+    let only_modes: Vec<OnlyModeLib> = cli.only.into_iter().map(|m| m.into()).collect();
 
     // Validate: patch is required unless --only ra
-    if cli.patch.is_none()
-        && !only_modes.iter().any(|m| matches!(m, OnlyModeLib::Ra))
-    {
+    if cli.patch.is_none() && !only_modes.iter().any(|m| matches!(m, OnlyModeLib::Ra)) {
         anyhow::bail!("Patch file is required (unless using --only ra)");
     }
 
-    commands::apply::execute(
-        cli.rom, cli.patch, cli.output, cli.verify, only_modes,
-    )
+    commands::apply::execute(cli.rom, cli.patch, cli.output, cli.verify, only_modes)
 }

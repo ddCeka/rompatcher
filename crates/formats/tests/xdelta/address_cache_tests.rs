@@ -12,8 +12,7 @@ fn test_decode_address_self_mode() {
     let mut cache = AddressCache::default();
     let data = [0x05];
     let mut parser = VcdiffParser::new(&data);
-    let addr =
-        decode_address(&mut cache, &mut parser, 100, VCD_MODE_SELF).unwrap();
+    let addr = decode_address(&mut cache, &mut parser, 100, VCD_MODE_SELF).unwrap();
     assert_eq!(addr, 5);
 }
 
@@ -23,8 +22,7 @@ fn test_decode_address_here_mode() {
     let data = [0x05];
     let mut parser = VcdiffParser::new(&data);
     // HERE = 100. Val = 5. Addr = 100 - 5 = 95.
-    let addr =
-        decode_address(&mut cache, &mut parser, 100, VCD_MODE_HERE).unwrap();
+    let addr = decode_address(&mut cache, &mut parser, 100, VCD_MODE_HERE).unwrap();
     assert_eq!(addr, 95);
 }
 

@@ -24,7 +24,7 @@ impl Sha1Hasher {
     /// Finalize and return SHA-1 hash as hex string
     pub fn finalize(self) -> String {
         let digest = self.hasher.finalize();
-        format!("{:x}", digest)
+        digest.iter().map(|b| format!("{:02x}", b)).collect()
     }
 }
 
@@ -62,7 +62,7 @@ impl Sha256Hasher {
     /// Finalize and return SHA-256 hash as hex string
     pub fn finalize(self) -> String {
         let digest = self.hasher.finalize();
-        format!("{:x}", digest)
+        digest.iter().map(|b| format!("{:02x}", b)).collect()
     }
 }
 

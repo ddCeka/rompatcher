@@ -4,11 +4,7 @@ use rompatcher_core::Result;
 
 /// Apply overflow data in Append mode ('A')
 /// Used when target > source: appends XOR'd data
-pub fn apply_append(
-    rom: &mut Vec<u8>,
-    overflow_data: &[u8],
-    source_size: usize,
-) -> Result<()> {
+pub fn apply_append(rom: &mut Vec<u8>, overflow_data: &[u8], source_size: usize) -> Result<()> {
     rom.resize(source_size, 0);
     for &byte in overflow_data {
         rom.push(byte ^ 0xFF);

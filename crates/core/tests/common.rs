@@ -20,10 +20,7 @@ pub fn apply_modifications(rom: &mut [u8], modifications: &[(usize, u8)]) {
 }
 
 /// Create two ROMs that differ at specific offsets
-pub fn create_rom_pair(
-    size: usize,
-    differences: &[(usize, u8, u8)],
-) -> (Vec<u8>, Vec<u8>) {
+pub fn create_rom_pair(size: usize, differences: &[(usize, u8, u8)]) -> (Vec<u8>, Vec<u8>) {
     let original = generate_patterned_rom(size);
     let mut modified = original.clone();
 
@@ -67,8 +64,7 @@ mod tests {
 
     #[test]
     fn test_create_rom_pair() {
-        let (original, modified) =
-            create_rom_pair(100, &[(10, 10, 0xFF), (20, 20, 0xAA)]);
+        let (original, modified) = create_rom_pair(100, &[(10, 10, 0xFF), (20, 20, 0xAA)]);
         assert_eq!(original.len(), 100);
         assert_eq!(modified.len(), 100);
         assert_eq!(modified[10], 0xFF);

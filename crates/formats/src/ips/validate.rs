@@ -45,11 +45,7 @@ fn validate_records(patch: &[u8]) -> Result<()> {
 }
 
 /// Validate a single record
-fn validate_record(
-    patch: &[u8],
-    mut offset: usize,
-    patch_len: usize,
-) -> Result<usize> {
+fn validate_record(patch: &[u8], mut offset: usize, patch_len: usize) -> Result<usize> {
     if offset + 2 > patch_len {
         return Err(PatchError::CorruptedData);
     }

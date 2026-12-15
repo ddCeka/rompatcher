@@ -27,8 +27,6 @@ pub fn init(verbose: u8) {
         .filter_module("rompatcher_core", level)
         .filter_module("rompatcher_features", level)
         .filter_module("rompatcher_formats", level)
-        .format(|buf, record| {
-            writeln!(buf, "[{}] {}", record.level(), record.args())
-        })
+        .format(|buf, record| writeln!(buf, "[{}] {}", record.level(), record.args()))
         .init();
 }

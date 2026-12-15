@@ -3,8 +3,8 @@
 use anyhow::Result;
 use rompatcher_core::{PatchFormat, PatchType};
 use rompatcher_formats::{
-    aps::ApsPatcher, bps::BpsPatcher, ebp::EbpPatcher, ips::IpsPatcher,
-    rup::RupPatcher, ups::UpsPatcher,
+    aps::ApsPatcher, bps::BpsPatcher, ebp::EbpPatcher, ips::IpsPatcher, rup::RupPatcher,
+    ups::UpsPatcher,
 };
 
 /// Dispatch verify() calls to appropriate format
@@ -21,10 +21,7 @@ fn dispatch_verify(
         PatchType::Aps => ApsPatcher::verify(rom, patch, target)?,
         PatchType::Ebp => EbpPatcher::verify(rom, patch, target)?,
         PatchType::Rup => RupPatcher::verify(rom, patch, target)?,
-        _ => anyhow::bail!(
-            "Format {} does not support verification",
-            patch_type.name()
-        ),
+        _ => anyhow::bail!("Format {} does not support verification", patch_type.name()),
     }
     Ok(())
 }
@@ -38,20 +35,13 @@ fn dispatch_validate(patch: &[u8], patch_type: &PatchType) -> Result<()> {
         PatchType::Aps => ApsPatcher::validate(patch)?,
         PatchType::Ebp => EbpPatcher::validate(patch)?,
         PatchType::Rup => RupPatcher::validate(patch)?,
-        _ => anyhow::bail!(
-            "Format {} does not support verification",
-            patch_type.name()
-        ),
+        _ => anyhow::bail!("Format {} does not support verification", patch_type.name()),
     }
     Ok(())
 }
 
 /// Verify source ROM checksum against patch
-pub fn verify_source(
-    rom: &[u8],
-    patch: &[u8],
-    patch_type: &PatchType,
-) -> Result<()> {
+pub fn verify_source(rom: &[u8], patch: &[u8], patch_type: &PatchType) -> Result<()> {
     println!("Validating patch integrity...");
     dispatch_validate(patch, patch_type)?;
     println!("Patch integrity verified!");

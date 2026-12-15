@@ -53,11 +53,7 @@ impl PatchFormat for EbpPatcher {
         Ok(meta)
     }
 
-    fn verify(
-        _rom: &[u8],
-        _patch: &[u8],
-        _target: Option<&[u8]>,
-    ) -> Result<()> {
+    fn verify(_rom: &[u8], _patch: &[u8], _target: Option<&[u8]>) -> Result<()> {
         // EBP has no checksums (same as IPS)
         Err(PatchError::Other(
             "EBP format does not support checksum verification".to_string(),

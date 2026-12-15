@@ -38,9 +38,7 @@ pub fn apply_patch(rom: &mut [u8], patch: &[u8]) -> Result<()> {
     } else if header_bytes == PPF3_HEADER {
         3
     } else {
-        return Err(PatchError::InvalidFormat(
-            "Unknown PPF version".to_string(),
-        ));
+        return Err(PatchError::InvalidFormat("Unknown PPF version".to_string()));
     };
 
     // 2. Read Encoding Method (1 byte)
@@ -108,8 +106,7 @@ pub fn apply_patch(rom: &mut [u8], patch: &[u8]) -> Result<()> {
         let current_pos = patch_cursor.position();
         if (patch.len() as u64 - current_pos) >= 4 {
             let mut magic_check = [0u8; 4];
-            if patch_cursor.read_exact(&mut magic_check).is_ok()
-                && magic_check == FILE_ID_DIZ_MAGIC
+            if patch_cursor.read_exact(&mut magic_check).is_ok() && magic_check == FILE_ID_DIZ_MAGIC
             {
                 break; // Reached metadata section
             }
@@ -133,8 +130,7 @@ pub fn apply_patch(rom: &mut [u8], patch: &[u8]) -> Result<()> {
         // Read Length (u8)
         let data_len = patch_cursor
             .read_u8()
-            .map_err(|_| PatchError::CorruptedData)?
-            as usize;
+            .map_err(|_| PatchError::CorruptedData)? as usize;
 
         // Read Data
         let mut data = vec![0u8; data_len];
@@ -143,10 +139,9 @@ pub fn apply_patch(rom: &mut [u8], patch: &[u8]) -> Result<()> {
             .map_err(|_| PatchError::CorruptedData)?;
 
         // Apply to ROM
-        let end_offset =
-            (offset as usize).checked_add(data_len).ok_or_else(|| {
-                PatchError::Other("Offset + data_len overflow".to_string())
-            })?;
+        let end_offset = (offset as usize)
+            .checked_add(data_len)
+            .ok_or_else(|| PatchError::Other("Offset + data_len overflow".to_string()))?;
 
         if end_offset > rom.len() {
             return Err(PatchError::OutOfBounds {

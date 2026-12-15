@@ -11,9 +11,7 @@ pub fn can_handle(data: &[u8]) -> bool {
 /// Validate xdelta patch integrity
 pub fn validate(patch: &[u8]) -> Result<()> {
     if !can_handle(patch) {
-        return Err(PatchError::InvalidFormat(
-            "Not an xdelta patch".to_string(),
-        ));
+        return Err(PatchError::InvalidFormat("Not an xdelta patch".to_string()));
     }
     Ok(())
 }

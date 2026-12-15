@@ -3,17 +3,12 @@
 use anyhow::Result;
 use rompatcher_core::{PatchFormat, PatchType};
 use rompatcher_formats::{
-    aps::ApsPatcher, bdf::BdfPatcher, bps::BpsPatcher, ebp::EbpPatcher,
-    ips::IpsPatcher, ppf::PpfPatcher, rup::RupPatcher, ups::UpsPatcher,
-    xdelta::XdeltaPatcher,
+    aps::ApsPatcher, bdf::BdfPatcher, bps::BpsPatcher, ebp::EbpPatcher, ips::IpsPatcher,
+    ppf::PpfPatcher, rup::RupPatcher, ups::UpsPatcher, xdelta::XdeltaPatcher,
 };
 
 /// Apply patch based on detected format
-pub fn apply_patch(
-    rom: &mut Vec<u8>,
-    patch: &[u8],
-    patch_type: &PatchType,
-) -> Result<()> {
+pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8], patch_type: &PatchType) -> Result<()> {
     match patch_type {
         PatchType::Ips => {
             let patcher = IpsPatcher;

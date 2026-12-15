@@ -31,10 +31,7 @@ fn validate_patch(patch: &[u8]) -> Result<()> {
 }
 
 /// Calculate maximum offset from patch records
-fn calculate_max_offset(
-    patch: &[u8],
-    metadata: &mut PatchMetadata,
-) -> Result<usize> {
+fn calculate_max_offset(patch: &[u8], metadata: &mut PatchMetadata) -> Result<usize> {
     let mut max_offset = 0usize;
     let mut offset = HEADER.len();
 
@@ -42,9 +39,7 @@ fn calculate_max_offset(
         let record_offset = read_u24_be(&patch[offset..offset + 3]);
 
         if record_offset == EOF_MARKER {
-            if let Some(truncate_size) =
-                try_read_truncate_size(patch, offset + 3)
-            {
+            if let Some(truncate_size) = try_read_truncate_size(patch, offset + 3) {
                 metadata.target_size = Some(truncate_size);
             }
             break;
@@ -55,8 +50,7 @@ fn calculate_max_offset(
             break;
         }
 
-        let (new_offset, record_end) =
-            process_record(patch, offset, record_offset as usize)?;
+        let (new_offset, record_end) = process_record(patch, offset, record_offset as usize)?;
         max_offset = max_offset.max(record_end);
         offset = new_offset;
     }
@@ -74,11 +68,7 @@ fn try_read_truncate_size(patch: &[u8], offset: usize) -> Option<usize> {
 }
 
 /// Process a single record and return new offset and record end position
-fn process_record(
-    patch: &[u8],
-    mut offset: usize,
-    record_offset: usize,
-) -> Result<(usize, usize)> {
+fn process_record(patch: &[u8], mut offset: usize, record_offset: usize) -> Result<(usize, usize)> {
     let size = read_u16_be(&patch[offset..offset + 2]);
     offset += 2;
 

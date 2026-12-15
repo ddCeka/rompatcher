@@ -20,9 +20,7 @@ pub fn can_handle(data: &[u8]) -> bool {
         return false;
     }
 
-    &data[0..5] == PPF1_HEADER
-        || &data[0..5] == PPF2_HEADER
-        || &data[0..5] == PPF3_HEADER
+    &data[0..5] == PPF1_HEADER || &data[0..5] == PPF2_HEADER || &data[0..5] == PPF3_HEADER
 }
 
 /// Validates a PPF patch file.
@@ -57,9 +55,7 @@ pub fn validate_patch(patch: &[u8]) -> Result<()> {
         // Check for @BEG (FILE_ID.DIZ)
         if (patch.len() as u64 - current_pos) >= 4 {
             let mut magic_check = [0u8; 4];
-            if cursor.read_exact(&mut magic_check).is_ok()
-                && magic_check == FILE_ID_DIZ_MAGIC
-            {
+            if cursor.read_exact(&mut magic_check).is_ok() && magic_check == FILE_ID_DIZ_MAGIC {
                 // Found metadata, validation successful up to here
                 // We could validate the DIZ structure but matching magic is sufficient for
                 // structural integrity

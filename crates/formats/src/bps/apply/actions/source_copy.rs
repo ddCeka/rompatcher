@@ -10,9 +10,7 @@ use rompatcher_core::{PatchError, Result};
 pub fn source_copy(ctx: &mut ActionContext, length: usize) -> Result<()> {
     ctx.check_growth(length)?;
     let (data, bytes_read) = varint::decode(&ctx.patch[*ctx.offset..])
-        .map_err(|_| {
-            PatchError::InvalidFormat("Invalid SourceCopy offset".to_string())
-        })?;
+        .map_err(|_| PatchError::InvalidFormat("Invalid SourceCopy offset".to_string()))?;
     *ctx.offset += bytes_read;
 
     *ctx.source_relative_offset += decode_signed_delta(data);

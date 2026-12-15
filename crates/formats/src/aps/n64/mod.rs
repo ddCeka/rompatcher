@@ -41,14 +41,10 @@ impl PatchFormat for ApsN64Patcher {
         let mut result = PatchMetadata::new(PatchType::Aps);
         result.target_size = Some(meta.output_size as usize);
 
-        result = result.with_extra(
-            "Output Size".to_string(),
-            meta.output_size.to_string(),
-        );
+        result = result.with_extra("Output Size".to_string(), meta.output_size.to_string());
 
         if !meta.description.is_empty() {
-            result =
-                result.with_extra("Description".to_string(), meta.description);
+            result = result.with_extra("Description".to_string(), meta.description);
         }
 
         if let Some(cart_id) = meta.cart_id {

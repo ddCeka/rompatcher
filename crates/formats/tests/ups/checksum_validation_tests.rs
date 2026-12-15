@@ -48,8 +48,7 @@ fn test_mother3_patch() {
     );
 
     // Extract metadata
-    let metadata =
-        UpsPatcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = UpsPatcher::metadata(&patch).expect("Failed to extract metadata");
 
     assert!(
         metadata.source_size.is_some(),

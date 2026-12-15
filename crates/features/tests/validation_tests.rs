@@ -1,8 +1,6 @@
 //! Validation feature tests
 
-use rompatcher_features::validation::{
-    HashAlgorithm, ValidationFeature, Validator,
-};
+use rompatcher_features::validation::{HashAlgorithm, ValidationFeature, Validator};
 
 #[cfg(feature = "validation")]
 use rompatcher_features::validation::algorithms::md5;

@@ -33,14 +33,11 @@ pub fn parse_header<R: Read + Seek>(cursor: &mut R) -> Result<PpfHeader> {
     } else if header_bytes == PPF3_HEADER {
         3
     } else {
-        return Err(PatchError::InvalidFormat(
-            "Unknown PPF version".to_string(),
-        ));
+        return Err(PatchError::InvalidFormat("Unknown PPF version".to_string()));
     };
 
     // 2. Read Encoding Method (1 byte)
-    let encoding_method =
-        cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
+    let encoding_method = cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
 
     // 3. Read Description (50 bytes)
     let mut desc_bytes = [0u8; 50];
@@ -78,13 +75,10 @@ pub fn parse_header<R: Read + Seek>(cursor: &mut R) -> Result<PpfHeader> {
         }
         3 => {
             // PPF3: ImageType(1), BlockCheck(1), UndoData(1), Dummy(1)
-            header.image_type =
-                cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
-            let block_check_byte =
-                cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
+            header.image_type = cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
+            let block_check_byte = cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
             header.block_check = block_check_byte != 0;
-            let undo_data_byte =
-                cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
+            let undo_data_byte = cursor.read_u8().map_err(|_| PatchError::CorruptedData)?;
             header.undo_data = undo_data_byte != 0;
             // Skip dummy byte
             cursor

@@ -10,10 +10,7 @@ pub struct XorRecord {
 }
 
 /// Collect all XOR records for current file
-pub fn collect_records(
-    patch: &[u8],
-    mut offset: usize,
-) -> Result<Vec<XorRecord>> {
+pub fn collect_records(patch: &[u8], mut offset: usize) -> Result<Vec<XorRecord>> {
     let mut records = Vec::new();
     while offset < patch.len() {
         let command = patch[offset];

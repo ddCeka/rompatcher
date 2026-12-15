@@ -33,10 +33,9 @@ pub fn decode(data: &[u8]) -> Result<(u64, usize)> {
         bytes_read += 1;
 
         // Add lower 7 bits multiplied by shift
-        let part =
-            ((byte & 0x7f) as u64).checked_mul(shift).ok_or_else(|| {
-                PatchError::Other("Varint multiplication overflow".to_string())
-            })?;
+        let part = ((byte & 0x7f) as u64)
+            .checked_mul(shift)
+            .ok_or_else(|| PatchError::Other("Varint multiplication overflow".to_string()))?;
 
         result = result
             .checked_add(part)
@@ -48,13 +47,13 @@ pub fn decode(data: &[u8]) -> Result<(u64, usize)> {
         }
 
         // Update shift for next iteration
-        shift = shift.checked_shl(7).ok_or_else(|| {
-            PatchError::Other("Varint shift overflow".to_string())
-        })?;
+        shift = shift
+            .checked_shl(7)
+            .ok_or_else(|| PatchError::Other("Varint shift overflow".to_string()))?;
 
-        result = result.checked_add(shift).ok_or_else(|| {
-            PatchError::Other("Varint addition overflow".to_string())
-        })?;
+        result = result
+            .checked_add(shift)
+            .ok_or_else(|| PatchError::Other("Varint addition overflow".to_string()))?;
 
         // Safety check: varints shouldn't be unreasonably long
         if bytes_read > 10 {

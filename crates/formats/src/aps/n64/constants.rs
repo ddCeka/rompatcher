@@ -31,5 +31,4 @@ pub const N64_PAD_LEN: usize = 5;
 pub const MIN_PATCH_SIZE: usize = MAGIC_LEN + 1 + 1 + DESCRIPTION_LEN + 4;
 
 /// N64 header size (original format + cart ID + CRC + padding)
-pub const N64_HEADER_SIZE: usize =
-    1 + N64_CART_ID_LEN + N64_CRC_LEN + N64_PAD_LEN;
+pub const N64_HEADER_SIZE: usize = 1 + N64_CART_ID_LEN + N64_CRC_LEN + N64_PAD_LEN;

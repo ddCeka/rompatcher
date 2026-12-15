@@ -31,11 +31,7 @@ impl RaHashChecker {
     }
 
     /// Compute RetroAchievements hash for a ROM
-    pub fn compute_hash(
-        &self,
-        _rom: &[u8],
-        _console: Console,
-    ) -> Result<String> {
+    pub fn compute_hash(&self, _rom: &[u8], _console: Console) -> Result<String> {
         // TODO: Implement console-specific hashing
         // Each console has different hashing requirements
         Ok("NOT_IMPLEMENTED".to_string())

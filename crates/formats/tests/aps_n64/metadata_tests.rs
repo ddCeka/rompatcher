@@ -17,8 +17,7 @@ fn test_metadata_simple() {
     patch.extend_from_slice(&[0u8; 5]); // Padding
     patch.extend_from_slice(&1024u32.to_le_bytes()); // Output size
 
-    let metadata =
-        ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
 
     assert_eq!(metadata.target_size, Some(1024));
     assert!(
@@ -43,8 +42,7 @@ fn test_metadata_with_description() {
     patch.extend_from_slice(&[0u8; 5]);
     patch.extend_from_slice(&2048u32.to_le_bytes());
 
-    let metadata =
-        ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
 
     assert_eq!(metadata.target_size, Some(2048));
     assert!(

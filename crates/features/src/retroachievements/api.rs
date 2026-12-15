@@ -15,8 +15,7 @@ fn get_rate_limit_file() -> Result<PathBuf, String> {
     let cache_dir = if let Ok(xdg_cache) = env::var("XDG_CACHE_HOME") {
         PathBuf::from(xdg_cache)
     } else {
-        let home = env::var("HOME")
-            .map_err(|_| "HOME environment variable not set")?;
+        let home = env::var("HOME").map_err(|_| "HOME environment variable not set")?;
         PathBuf::from(home).join(".cache")
     };
 

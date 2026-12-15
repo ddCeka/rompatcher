@@ -52,8 +52,7 @@ fn test_verify_wrong_rom_size() {
 fn test_verify_wrong_crc() {
     let rom = vec![0xAA; BLOCK_SIZE + 512]; // Make ROM large enough to contain the block
 
-    let mut patch =
-        make_header((BLOCK_SIZE + 512) as u32, (BLOCK_SIZE + 512) as u32);
+    let mut patch = make_header((BLOCK_SIZE + 512) as u32, (BLOCK_SIZE + 512) as u32);
     patch.extend_from_slice(&0x00u32.to_le_bytes());
     patch.extend_from_slice(&0xFFFFu16.to_le_bytes()); // Wrong CRC
     patch.extend_from_slice(&0u16.to_le_bytes());
@@ -72,8 +71,7 @@ fn test_verify_multiple_records() {
     let block2 = &rom[BLOCK_SIZE..BLOCK_SIZE * 2];
     let source_crc2 = calculate_crc16(block2);
 
-    let mut patch =
-        make_header((BLOCK_SIZE * 2) as u32, (BLOCK_SIZE * 2) as u32);
+    let mut patch = make_header((BLOCK_SIZE * 2) as u32, (BLOCK_SIZE * 2) as u32);
 
     // First record
     patch.extend_from_slice(&0x00u32.to_le_bytes());

@@ -79,8 +79,7 @@ fn bps_apply(bencher: Bencher, size: usize) {
     bencher.bench_local(|| {
         let mut rom = original.clone();
         // Note: Will fail CRC validation but exercises the apply logic
-        let _ = BpsPatcher
-            .apply(divan::black_box(&mut rom), divan::black_box(&patch));
+        let _ = BpsPatcher.apply(divan::black_box(&mut rom), divan::black_box(&patch));
     });
 }
 

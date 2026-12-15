@@ -32,11 +32,8 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
     }
 
     // Safe resize
-    rom.try_reserve(output_size as usize).map_err(|_| {
-        PatchError::Other(
-            "Failed to allocate memory for target ROM".to_string(),
-        )
-    })?;
+    rom.try_reserve(output_size as usize)
+        .map_err(|_| PatchError::Other("Failed to allocate memory for target ROM".to_string()))?;
     rom.resize(output_size as usize, 0);
 
     // Process XOR records

@@ -85,9 +85,7 @@ impl VcdiffWindowBuilder {
             rest_of_header.extend_from_slice(&adler.to_be_bytes());
         }
 
-        let data_len = self.add_data.len()
-            + self.instructions.len()
-            + self.addresses.len();
+        let data_len = self.add_data.len() + self.instructions.len() + self.addresses.len();
 
         // Calculate Delta Length
         // Delta Length = (Size of Delta Length Varint) + Size(Rest of Header) +

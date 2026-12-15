@@ -17,35 +17,26 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
     let mut metadata = PatchMetadata::new(PatchType::Bps);
 
     // Parse source size
-    let (source_size, bytes_read) =
-        varint::decode(&patch[offset..]).map_err(|_| {
-            PatchError::InvalidFormat("Invalid source size varint".to_string())
-        })?;
+    let (source_size, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid source size varint".to_string()))?;
     offset += bytes_read;
     metadata.source_size = Some(source_size as usize);
 
     // Parse target size
-    let (target_size, bytes_read) =
-        varint::decode(&patch[offset..]).map_err(|_| {
-            PatchError::InvalidFormat("Invalid target size varint".to_string())
-        })?;
+    let (target_size, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid target size varint".to_string()))?;
     offset += bytes_read;
     metadata.target_size = Some(target_size as usize);
 
     // Parse metadata size and content
     let (metadata_size, bytes_read) = varint::decode(&patch[offset..])
-        .map_err(|_| {
-            PatchError::InvalidFormat(
-                "Invalid metadata size varint".to_string(),
-            )
-        })?;
+        .map_err(|_| PatchError::InvalidFormat("Invalid metadata size varint".to_string()))?;
     offset += bytes_read;
 
     if metadata_size > 0 {
-        let metadata_end =
-            offset.checked_add(metadata_size as usize).ok_or_else(|| {
-                PatchError::InvalidFormat("Metadata size too large".to_string())
-            })?;
+        let metadata_end = offset
+            .checked_add(metadata_size as usize)
+            .ok_or_else(|| PatchError::InvalidFormat("Metadata size too large".to_string()))?;
 
         if metadata_end > patch.len() {
             return Err(PatchError::UnexpectedEof(
@@ -54,11 +45,8 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
         }
 
         // Try to parse as UTF-8 string (recommended format is XML UTF-8)
-        if let Ok(metadata_str) =
-            String::from_utf8(patch[offset..metadata_end].to_vec())
-        {
-            metadata =
-                metadata.with_extra("metadata".to_string(), metadata_str);
+        if let Ok(metadata_str) = String::from_utf8(patch[offset..metadata_end].to_vec()) {
+            metadata = metadata.with_extra("metadata".to_string(), metadata_str);
         }
     }
 

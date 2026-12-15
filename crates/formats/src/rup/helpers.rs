@@ -30,11 +30,7 @@ fn hex_string(bytes: &[u8]) -> String {
 /// Parse a null-terminated string from patch data
 ///
 /// Handles literal '\n' sequences by converting them to actual newlines
-pub fn parse_metadata_string(
-    patch: &[u8],
-    offset: usize,
-    max_len: usize,
-) -> String {
+pub fn parse_metadata_string(patch: &[u8], offset: usize, max_len: usize) -> String {
     if offset + max_len > patch.len() {
         return String::new();
     }

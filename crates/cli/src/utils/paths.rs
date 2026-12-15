@@ -11,8 +11,7 @@ pub fn generate_default_output(rom_path: &Path) -> Result<PathBuf> {
         .context("ROM file has no parent directory")?;
 
     let patched_dir = rom_dir.join("patched");
-    fs::create_dir_all(&patched_dir)
-        .context("Failed to create patched/ directory")?;
+    fs::create_dir_all(&patched_dir).context("Failed to create patched/ directory")?;
 
     let file_stem = rom_path
         .file_stem()

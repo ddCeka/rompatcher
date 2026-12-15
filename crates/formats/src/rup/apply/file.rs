@@ -15,10 +15,7 @@ pub struct FileMeta {
 }
 
 /// Parse file metadata from OPEN_NEW_FILE command
-pub fn parse_file_metadata(
-    patch: &[u8],
-    mut offset: usize,
-) -> Result<(FileMeta, usize)> {
+pub fn parse_file_metadata(patch: &[u8], mut offset: usize) -> Result<(FileMeta, usize)> {
     let (name_len, consumed) = decode_vlv(&patch[offset..])?;
     offset += consumed;
 
@@ -35,9 +32,8 @@ pub fn parse_file_metadata(
 
     use super::super::constants::*;
     match rom_type {
-        ROM_TYPE_RAW | ROM_TYPE_NES | ROM_TYPE_FDS | ROM_TYPE_SNES
-        | ROM_TYPE_N64 | ROM_TYPE_GB | ROM_TYPE_SMS | ROM_TYPE_MEGA
-        | ROM_TYPE_PCE | ROM_TYPE_LYNX => {}
+        ROM_TYPE_RAW | ROM_TYPE_NES | ROM_TYPE_FDS | ROM_TYPE_SNES | ROM_TYPE_N64 | ROM_TYPE_GB
+        | ROM_TYPE_SMS | ROM_TYPE_MEGA | ROM_TYPE_PCE | ROM_TYPE_LYNX => {}
         _ => {
             return Err(PatchError::InvalidFormat(format!(
                 "Invalid ROM type: {}",

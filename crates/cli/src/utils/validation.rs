@@ -1,9 +1,7 @@
 //! Validation utilities for CLI
 
 #[cfg(feature = "validation")]
-use rompatcher_features::validation::{
-    HashAlgorithm, ValidationFeature, Validator,
-};
+use rompatcher_features::validation::{HashAlgorithm, ValidationFeature, Validator};
 
 /// Compute CRC32 checksum of data
 #[cfg(feature = "validation")]

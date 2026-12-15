@@ -32,12 +32,12 @@ pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
         rom.truncate(patched_size);
     }
 
-    let control_compressed_data = &patch[cursor.position() as usize
-        ..(cursor.position() as usize + control_size)];
+    let control_compressed_data =
+        &patch[cursor.position() as usize..(cursor.position() as usize + control_size)];
     cursor.seek(SeekFrom::Current(control_size as i64))?;
 
-    let diff_compressed_data = &patch
-        [cursor.position() as usize..(cursor.position() as usize + diff_size)];
+    let diff_compressed_data =
+        &patch[cursor.position() as usize..(cursor.position() as usize + diff_size)];
     cursor.seek(SeekFrom::Current(diff_size as i64))?;
 
     let extra_compressed_data = &patch[cursor.position() as usize..];
@@ -72,8 +72,7 @@ pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
 
         // Read diff data
         for _ in 0..diff_len {
-            let old_byte = if old_pos >= 0 && (old_pos as usize) < old_rom.len()
-            {
+            let old_byte = if old_pos >= 0 && (old_pos as usize) < old_rom.len() {
                 old_rom[old_pos as usize]
             } else {
                 0

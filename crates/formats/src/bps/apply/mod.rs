@@ -11,9 +11,7 @@ use rompatcher_core::{PatchError, Result};
 /// Apply a BPS patch to a ROM
 pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
     if patch.len() < MAGIC_SIZE + FOOTER_SIZE {
-        return Err(PatchError::InvalidFormat(
-            "BPS patch too small".to_string(),
-        ));
+        return Err(PatchError::InvalidFormat("BPS patch too small".to_string()));
     }
 
     // Parse header to get metadata sizes
@@ -39,11 +37,7 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
     let mut target = Vec::new();
     target
         .try_reserve_exact(target_size as usize)
-        .map_err(|_| {
-            PatchError::Other(
-                "Failed to allocate memory for target ROM".to_string(),
-            )
-        })?;
+        .map_err(|_| PatchError::Other("Failed to allocate memory for target ROM".to_string()))?;
     let mut source_relative_offset: i64 = 0;
     let mut target_relative_offset: i64 = 0;
     let commands_end = patch.len() - FOOTER_SIZE;
@@ -61,9 +55,7 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
 
     while *ctx.offset < commands_end {
         let (command, bytes_read) = varint::decode(&ctx.patch[*ctx.offset..])
-            .map_err(|_| {
-            PatchError::InvalidFormat("Invalid command varint".to_string())
-        })?;
+            .map_err(|_| PatchError::InvalidFormat("Invalid command varint".to_string()))?;
         *ctx.offset += bytes_read;
 
         let action = (command & 0x03) as u8;

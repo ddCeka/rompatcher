@@ -14,17 +14,13 @@ pub enum PatchError {
     #[error("Patch data is corrupted or incomplete")]
     CorruptedData,
 
-    #[error(
-        "Checksum verification failed: expected {expected:#x}, got {actual:#x}"
-    )]
+    #[error("Checksum verification failed: expected {expected:#x}, got {actual:#x}")]
     ChecksumMismatch { expected: u32, actual: u32 },
 
     #[error("ROM size mismatch: expected {expected}, got {actual}")]
     SizeMismatch { expected: usize, actual: usize },
 
-    #[error(
-        "Patch offset {offset:#x} is out of bounds (ROM size: {rom_size:#x})"
-    )]
+    #[error("Patch offset {offset:#x} is out of bounds (ROM size: {rom_size:#x})")]
     OutOfBounds { offset: usize, rom_size: usize },
 
     #[error("Unsupported patch version: {0}")]

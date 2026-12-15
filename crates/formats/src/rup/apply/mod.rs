@@ -32,11 +32,8 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
         )));
     }
 
-    rom.try_reserve(target_size as usize).map_err(|_| {
-        PatchError::Other(
-            "Failed to allocate memory for target ROM".to_string(),
-        )
-    })?;
+    rom.try_reserve(target_size as usize)
+        .map_err(|_| PatchError::Other("Failed to allocate memory for target ROM".to_string()))?;
     rom.resize(target_size as usize, 0);
 
     apply_xor_records(rom, &file_meta.records)?;
@@ -56,10 +53,7 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
 }
 
 /// Find file in patch matching ROM MD5 (source or target)
-fn find_matching_file(
-    patch: &[u8],
-    rom_md5: &[u8; 16],
-) -> Result<(FileMeta, bool)> {
+fn find_matching_file(patch: &[u8], rom_md5: &[u8; 16]) -> Result<(FileMeta, bool)> {
     let mut offset = HEADER_SIZE;
 
     while offset < patch.len() {

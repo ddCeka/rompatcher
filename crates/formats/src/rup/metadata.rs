@@ -23,35 +23,12 @@ impl RupMetadata {
     /// Extract metadata from RUP patch header
     pub fn from_patch(patch: &[u8]) -> Self {
         Self {
-            text_encoding: patch
-                .get(OFFSET_TEXT_ENCODING)
-                .copied()
-                .unwrap_or(0),
-            author: helpers::parse_metadata_string(
-                patch,
-                OFFSET_AUTHOR,
-                SIZE_AUTHOR,
-            ),
-            version: helpers::parse_metadata_string(
-                patch,
-                OFFSET_VERSION,
-                SIZE_VERSION,
-            ),
-            title: helpers::parse_metadata_string(
-                patch,
-                OFFSET_TITLE,
-                SIZE_TITLE,
-            ),
-            genre: helpers::parse_metadata_string(
-                patch,
-                OFFSET_GENRE,
-                SIZE_GENRE,
-            ),
-            language: helpers::parse_metadata_string(
-                patch,
-                OFFSET_LANGUAGE,
-                SIZE_LANGUAGE,
-            ),
+            text_encoding: patch.get(OFFSET_TEXT_ENCODING).copied().unwrap_or(0),
+            author: helpers::parse_metadata_string(patch, OFFSET_AUTHOR, SIZE_AUTHOR),
+            version: helpers::parse_metadata_string(patch, OFFSET_VERSION, SIZE_VERSION),
+            title: helpers::parse_metadata_string(patch, OFFSET_TITLE, SIZE_TITLE),
+            genre: helpers::parse_metadata_string(patch, OFFSET_GENRE, SIZE_GENRE),
+            language: helpers::parse_metadata_string(patch, OFFSET_LANGUAGE, SIZE_LANGUAGE),
             date: helpers::parse_metadata_string(patch, OFFSET_DATE, SIZE_DATE),
             web: helpers::parse_metadata_string(patch, OFFSET_WEB, SIZE_WEB),
             description: helpers::parse_metadata_string(
@@ -111,9 +88,7 @@ pub fn extract(patch: &[u8]) -> Result<PatchMetadata> {
             meta.target_size = Some(target_size as usize);
             break;
         } else if command == COMMAND_END {
-            return Err(PatchError::InvalidFormat(
-                "No files in patch".to_string(),
-            ));
+            return Err(PatchError::InvalidFormat("No files in patch".to_string()));
         }
     }
 

@@ -68,16 +68,15 @@ pub fn execute(
     }
 
     // For all other modes, patch is required
-    let patch_path =
-        patch_path.expect("Patch path should be validated in main");
+    let patch_path = patch_path.expect("Patch path should be validated in main");
 
     // Load ROM and patch with checksum display
     let original_rom = input::load_rom_with_checksum(&rom_path)?;
     let patch_data = input::load_patch_with_checksum(&patch_path)?;
 
     // Auto-detect patch format
-    let patch_type = detect_format(&patch_data)
-        .context("Could not detect patch format from file header")?;
+    let patch_type =
+        detect_format(&patch_data).context("Could not detect patch format from file header")?;
 
     println!(
         "Detected format: {} ({})",
@@ -92,11 +91,7 @@ pub fn execute(
         .iter()
         .any(|m| matches!(m, rompatcher_cli::OnlyMode::Verify))
     {
-        return only::handle_verify_mode(
-            &original_rom,
-            &patch_data,
-            &patch_type,
-        );
+        return only::handle_verify_mode(&original_rom, &patch_data, &patch_type);
     }
 
     // Normal mode: apply patch with optional verification
@@ -105,17 +100,11 @@ pub fn execute(
     if verify {
         // IPS format has no embedded checksums - skip verification
         if patch_type.name() == "International Patching System" {
-            warn!(
-                "IPS format does not support checksum verification (no embedded checksums)"
-            );
+            warn!("IPS format does not support checksum verification (no embedded checksums)");
         } else {
             info!("Verifying source ROM checksum...");
-            super::verify::verify_source(
-                &original_rom,
-                &patch_data,
-                &patch_type,
-            )
-            .context("Source ROM checksum verification failed")?;
+            super::verify::verify_source(&original_rom, &patch_data, &patch_type)
+                .context("Source ROM checksum verification failed")?;
         }
     }
 
@@ -132,13 +121,8 @@ pub fn execute(
         // IPS format has no embedded checksums - skip verification
         if patch_type.name() != "International Patching System" {
             info!("Verifying target ROM checksum...");
-            super::verify::verify_target(
-                &original_rom,
-                &patched_rom,
-                &patch_data,
-                &patch_type,
-            )
-            .context("Target ROM checksum verification failed")?;
+            super::verify::verify_target(&original_rom, &patched_rom, &patch_data, &patch_type)
+                .context("Target ROM checksum verification failed")?;
         }
     }
 

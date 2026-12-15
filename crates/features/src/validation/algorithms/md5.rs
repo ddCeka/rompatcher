@@ -20,7 +20,7 @@ impl Md5Hasher {
 
     /// Finalize and return MD5 hash as hex string
     pub fn finalize(self) -> String {
-        let digest = self.context.compute();
+        let digest = self.context.finalize();
         format!("{:x}", digest)
     }
 }

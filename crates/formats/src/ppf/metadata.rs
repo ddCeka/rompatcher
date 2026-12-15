@@ -21,12 +21,10 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
     let header = parse_header(&mut cursor)?;
 
     let mut metadata = PatchMetadata::new(PatchType::Ppf);
-    metadata = metadata
-        .with_extra("version".to_string(), format!("PPF{}", header.version));
+    metadata = metadata.with_extra("version".to_string(), format!("PPF{}", header.version));
 
     if !header.description.is_empty() {
-        metadata =
-            metadata.with_extra("description".to_string(), header.description);
+        metadata = metadata.with_extra("description".to_string(), header.description);
     }
 
     if header.version == 3 {
@@ -36,18 +34,14 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
                 header.encoding_method.to_string(),
             )
             .with_extra("image_type".to_string(), header.image_type.to_string())
-            .with_extra(
-                "block_check".to_string(),
-                header.block_check.to_string(),
-            )
+            .with_extra("block_check".to_string(), header.block_check.to_string())
             .with_extra("undo_data".to_string(), header.undo_data.to_string());
     } else if header.version == 2 {
         metadata = metadata.with_extra(
             "input_file_size".to_string(),
             header.input_file_size.to_string(),
         );
-        metadata =
-            metadata.with_extra("block_check".to_string(), "true".to_string());
+        metadata = metadata.with_extra("block_check".to_string(), "true".to_string());
     }
 
     // Skip Block Check binary if present
@@ -74,9 +68,7 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
         // Check for @BEG
         if (patch.len() as u64 - current_pos) >= 4 {
             let mut magic_check = [0u8; 4];
-            if cursor.read_exact(&mut magic_check).is_ok()
-                && magic_check == FILE_ID_DIZ_MAGIC
-            {
+            if cursor.read_exact(&mut magic_check).is_ok() && magic_check == FILE_ID_DIZ_MAGIC {
                 // Found FILE_ID.DIZ
                 // JS: readString(3072), substring to @END_FILE_ID.DIZ
                 let remaining = patch.len() as u64 - cursor.position();
@@ -87,10 +79,7 @@ pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
                     if let Some(end_idx) = text.find(END_FILE_ID_DIZ_MAGIC) {
                         let diz_content = text[..end_idx].trim().to_string();
                         if !diz_content.is_empty() {
-                            metadata = metadata.with_extra(
-                                "file_id_diz".to_string(),
-                                diz_content,
-                            );
+                            metadata = metadata.with_extra("file_id_diz".to_string(), diz_content);
                         }
                     }
                 }

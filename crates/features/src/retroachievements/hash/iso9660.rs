@@ -40,17 +40,13 @@ impl<'a> Iso9660Reader<'a> {
     fn detect_format(data: &[u8]) -> Result<IsoFormat, String> {
         // Try standard ISO first (sector 16 at 16 * 2048)
         let std_offset = PVD_SECTOR * SECTOR_SIZE_ISO;
-        if data.len() > std_offset + 6
-            && &data[std_offset + 1..std_offset + 6] == b"CD001"
-        {
+        if data.len() > std_offset + 6 && &data[std_offset + 1..std_offset + 6] == b"CD001" {
             return Ok(IsoFormat::Standard);
         }
 
         // Try raw CD image (sector 16 at 16 * 2352 + 24)
         let raw_offset = PVD_SECTOR * SECTOR_SIZE_RAW + RAW_DATA_OFFSET;
-        if data.len() > raw_offset + 6
-            && &data[raw_offset + 1..raw_offset + 6] == b"CD001"
-        {
+        if data.len() > raw_offset + 6 && &data[raw_offset + 1..raw_offset + 6] == b"CD001" {
             return Ok(IsoFormat::Raw);
         }
 
@@ -61,9 +57,7 @@ impl<'a> Iso9660Reader<'a> {
     fn read_sector(&self, sector: usize) -> Result<&[u8], String> {
         let (offset, size) = match self.format {
             IsoFormat::Standard => (sector * SECTOR_SIZE_ISO, SECTOR_SIZE_ISO),
-            IsoFormat::Raw => {
-                (sector * SECTOR_SIZE_RAW + RAW_DATA_OFFSET, SECTOR_SIZE_ISO)
-            }
+            IsoFormat::Raw => (sector * SECTOR_SIZE_RAW + RAW_DATA_OFFSET, SECTOR_SIZE_ISO),
         };
 
         if offset + size > self.data.len() {
@@ -74,11 +68,7 @@ impl<'a> Iso9660Reader<'a> {
     }
 
     /// Read multiple consecutive sectors
-    fn read_sectors(
-        &self,
-        start_sector: usize,
-        count: usize,
-    ) -> Result<Vec<u8>, String> {
+    fn read_sectors(&self, start_sector: usize, count: usize) -> Result<Vec<u8>, String> {
         let mut data = Vec::with_capacity(count * SECTOR_SIZE_ISO);
         for i in 0..count {
             data.extend_from_slice(self.read_sector(start_sector + i)?);
@@ -97,22 +87,14 @@ impl<'a> Iso9660Reader<'a> {
         }
 
         // Root directory record at offset 156
-        let root_lba = u32::from_le_bytes([
-            pvd[156 + 2],
-            pvd[156 + 3],
-            pvd[156 + 4],
-            pvd[156 + 5],
-        ]) as usize;
-        let root_size = u32::from_le_bytes([
-            pvd[156 + 10],
-            pvd[156 + 11],
-            pvd[156 + 12],
-            pvd[156 + 13],
-        ]) as usize;
+        let root_lba =
+            u32::from_le_bytes([pvd[156 + 2], pvd[156 + 3], pvd[156 + 4], pvd[156 + 5]]) as usize;
+        let root_size =
+            u32::from_le_bytes([pvd[156 + 10], pvd[156 + 11], pvd[156 + 12], pvd[156 + 13]])
+                as usize;
 
         // Read root directory
-        let root_dir =
-            self.read_sectors(root_lba, root_size.div_ceil(SECTOR_SIZE_ISO))?;
+        let root_dir = self.read_sectors(root_lba, root_size.div_ceil(SECTOR_SIZE_ISO))?;
 
         // Search for file
         self.find_file_in_directory(&root_dir, filename)
@@ -120,8 +102,7 @@ impl<'a> Iso9660Reader<'a> {
 
     /// Read a file from a subdirectory path (e.g., "PSP_GAME/SYSDIR/EBOOT.BIN")
     pub fn read_file_path(&self, path: &str) -> Result<Vec<u8>, String> {
-        let parts: Vec<&str> =
-            path.split(['/', '\\']).filter(|s| !s.is_empty()).collect();
+        let parts: Vec<&str> = path.split(['/', '\\']).filter(|s| !s.is_empty()).collect();
 
         if parts.is_empty() {
             return Err("Empty path".to_string());
@@ -134,31 +115,22 @@ impl<'a> Iso9660Reader<'a> {
         }
 
         // Start with root directory
-        let mut dir_lba = u32::from_le_bytes([
-            pvd[156 + 2],
-            pvd[156 + 3],
-            pvd[156 + 4],
-            pvd[156 + 5],
-        ]) as usize;
-        let mut dir_size = u32::from_le_bytes([
-            pvd[156 + 10],
-            pvd[156 + 11],
-            pvd[156 + 12],
-            pvd[156 + 13],
-        ]) as usize;
+        let mut dir_lba =
+            u32::from_le_bytes([pvd[156 + 2], pvd[156 + 3], pvd[156 + 4], pvd[156 + 5]]) as usize;
+        let mut dir_size =
+            u32::from_le_bytes([pvd[156 + 10], pvd[156 + 11], pvd[156 + 12], pvd[156 + 13]])
+                as usize;
 
         // Navigate through directories
         for (i, part) in parts.iter().enumerate() {
-            let dir_data =
-                self.read_sectors(dir_lba, dir_size.div_ceil(SECTOR_SIZE_ISO))?;
+            let dir_data = self.read_sectors(dir_lba, dir_size.div_ceil(SECTOR_SIZE_ISO))?;
 
             if i == parts.len() - 1 {
                 // Last part - this is the file
                 return self.find_file_in_directory(&dir_data, part);
             } else {
                 // Navigate to subdirectory
-                let (lba, size) =
-                    self.find_directory_in_directory(&dir_data, part)?;
+                let (lba, size) = self.find_directory_in_directory(&dir_data, part)?;
                 dir_lba = lba;
                 dir_size = size;
             }
@@ -168,11 +140,7 @@ impl<'a> Iso9660Reader<'a> {
     }
 
     /// Find a file in a directory and return its contents
-    fn find_file_in_directory(
-        &self,
-        dir_data: &[u8],
-        filename: &str,
-    ) -> Result<Vec<u8>, String> {
+    fn find_file_in_directory(&self, dir_data: &[u8], filename: &str) -> Result<Vec<u8>, String> {
         let filename_upper = filename.to_uppercase();
         let filename_no_version = filename_upper.trim_end_matches(";1");
 
@@ -180,8 +148,7 @@ impl<'a> Iso9660Reader<'a> {
         while offset < dir_data.len() {
             let record_len = dir_data[offset] as usize;
             if record_len == 0 {
-                let next_sector =
-                    ((offset / SECTOR_SIZE_ISO) + 1) * SECTOR_SIZE_ISO;
+                let next_sector = ((offset / SECTOR_SIZE_ISO) + 1) * SECTOR_SIZE_ISO;
                 if next_sector >= dir_data.len() {
                     break;
                 }
@@ -195,15 +162,11 @@ impl<'a> Iso9660Reader<'a> {
 
             let name_len = dir_data[offset + 32] as usize;
             if name_len > 0 && offset + 33 + name_len <= dir_data.len() {
-                let name = String::from_utf8_lossy(
-                    &dir_data[offset + 33..offset + 33 + name_len],
-                )
-                .to_uppercase();
+                let name = String::from_utf8_lossy(&dir_data[offset + 33..offset + 33 + name_len])
+                    .to_uppercase();
                 let name_no_version = name.trim_end_matches(";1");
 
-                if name_no_version == filename_no_version
-                    || name == filename_upper
-                {
+                if name_no_version == filename_no_version || name == filename_upper {
                     let file_lba = u32::from_le_bytes([
                         dir_data[offset + 2],
                         dir_data[offset + 3],
@@ -218,8 +181,7 @@ impl<'a> Iso9660Reader<'a> {
                     ]) as usize;
 
                     let sectors_needed = file_size.div_ceil(SECTOR_SIZE_ISO);
-                    let mut data =
-                        self.read_sectors(file_lba, sectors_needed)?;
+                    let mut data = self.read_sectors(file_lba, sectors_needed)?;
                     data.truncate(file_size);
                     return Ok(data);
                 }
@@ -243,8 +205,7 @@ impl<'a> Iso9660Reader<'a> {
         while offset < dir_data.len() {
             let record_len = dir_data[offset] as usize;
             if record_len == 0 {
-                let next_sector =
-                    ((offset / SECTOR_SIZE_ISO) + 1) * SECTOR_SIZE_ISO;
+                let next_sector = ((offset / SECTOR_SIZE_ISO) + 1) * SECTOR_SIZE_ISO;
                 if next_sector >= dir_data.len() {
                     break;
                 }
@@ -261,14 +222,9 @@ impl<'a> Iso9660Reader<'a> {
             let is_dir = (flags & 0x02) != 0;
 
             let name_len = dir_data[offset + 32] as usize;
-            if name_len > 0
-                && offset + 33 + name_len <= dir_data.len()
-                && is_dir
-            {
-                let name = String::from_utf8_lossy(
-                    &dir_data[offset + 33..offset + 33 + name_len],
-                )
-                .to_uppercase();
+            if name_len > 0 && offset + 33 + name_len <= dir_data.len() && is_dir {
+                let name = String::from_utf8_lossy(&dir_data[offset + 33..offset + 33 + name_len])
+                    .to_uppercase();
                 let name_no_version = name.trim_end_matches(";1");
 
                 if name_no_version == dirname_upper || name == dirname_upper {
@@ -317,8 +273,7 @@ pub fn resolve_image_path(path: &Path) -> Result<std::path::PathBuf, String> {
                     && let Some(end) = line[start + 1..].find('"')
                 {
                     let bin_name = &line[start + 1..start + 1 + end];
-                    let bin_path =
-                        path.parent().unwrap_or(Path::new(".")).join(bin_name);
+                    let bin_path = path.parent().unwrap_or(Path::new(".")).join(bin_name);
                     return Ok(bin_path);
                 }
             }

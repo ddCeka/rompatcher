@@ -27,8 +27,8 @@ pub fn compute_psx_hash(path: &Path) -> Result<String, String> {
     let bin_path = resolve_bin_path(path)?;
 
     // Read the entire BIN file
-    let bin_data = std::fs::read(&bin_path)
-        .map_err(|e| format!("Failed to read BIN file: {}", e))?;
+    let bin_data =
+        std::fs::read(&bin_path).map_err(|e| format!("Failed to read BIN file: {}", e))?;
 
     // Read SYSTEM.CNF
     let system_cnf = read_file_from_iso(&bin_data, "SYSTEM.CNF")
@@ -42,9 +42,8 @@ pub fn compute_psx_hash(path: &Path) -> Result<String, String> {
     let exe_name = extract_exe_name(&boot_path)?;
 
     // Read the executable
-    let exe_data = read_file_from_iso(&bin_data, &exe_name).or_else(|_| {
-        read_file_from_iso(&bin_data, &format!("{};1", exe_name))
-    })?;
+    let exe_data = read_file_from_iso(&bin_data, &exe_name)
+        .or_else(|_| read_file_from_iso(&bin_data, &format!("{};1", exe_name)))?;
 
     // Build hash buffer: exe_name + exe_contents
     let mut buffer = Vec::with_capacity(exe_name.len() + exe_data.len());
@@ -70,8 +69,8 @@ fn resolve_bin_path(path: &Path) -> Result<std::path::PathBuf, String> {
 
     if ext == "cue" {
         // Parse CUE to find BIN file
-        let cue_content = std::fs::read_to_string(path)
-            .map_err(|e| format!("Failed to read CUE file: {}", e))?;
+        let cue_content =
+            std::fs::read_to_string(path).map_err(|e| format!("Failed to read CUE file: {}", e))?;
 
         // Find FILE "xxx.bin" line
         for line in cue_content.lines() {
@@ -82,8 +81,7 @@ fn resolve_bin_path(path: &Path) -> Result<std::path::PathBuf, String> {
                     && let Some(end) = line[start + 1..].find('"')
                 {
                     let bin_name = &line[start + 1..start + 1 + end];
-                    let bin_path =
-                        path.parent().unwrap_or(Path::new(".")).join(bin_name);
+                    let bin_path = path.parent().unwrap_or(Path::new(".")).join(bin_name);
                     return Ok(bin_path);
                 }
             }
@@ -95,10 +93,7 @@ fn resolve_bin_path(path: &Path) -> Result<std::path::PathBuf, String> {
 }
 
 /// Read a file from ISO9660 filesystem in a raw BIN image
-fn read_file_from_iso(
-    bin_data: &[u8],
-    filename: &str,
-) -> Result<Vec<u8>, String> {
+fn read_file_from_iso(bin_data: &[u8], filename: &str) -> Result<Vec<u8>, String> {
     // Read Primary Volume Descriptor (sector 16)
     let pvd = read_sector(bin_data, PVD_SECTOR)?;
 
@@ -123,8 +118,7 @@ fn read_file_from_iso(
     ]) as usize;
 
     // Read root directory
-    let root_dir =
-        read_sectors(bin_data, root_lba, root_size.div_ceil(DATA_SIZE))?;
+    let root_dir = read_sectors(bin_data, root_lba, root_size.div_ceil(DATA_SIZE))?;
 
     // Search for file in directory
     let filename_upper = filename.to_uppercase();
@@ -153,8 +147,7 @@ fn read_file_from_iso(
             let name = String::from_utf8_lossy(name_bytes).to_uppercase();
             let name_no_version = name.trim_end_matches(";1");
 
-            if name_no_version == filename_no_version || name == filename_upper
-            {
+            if name_no_version == filename_no_version || name == filename_upper {
                 // Found it! Get LBA and size
                 let file_lba = u32::from_le_bytes([
                     root_dir[offset + 2],
@@ -171,8 +164,7 @@ fn read_file_from_iso(
 
                 // Read file data
                 let sectors_needed = file_size.div_ceil(DATA_SIZE);
-                let mut data =
-                    read_sectors(bin_data, file_lba, sectors_needed)?;
+                let mut data = read_sectors(bin_data, file_lba, sectors_needed)?;
                 data.truncate(file_size);
                 return Ok(data);
             }
@@ -194,11 +186,7 @@ fn read_sector(bin_data: &[u8], sector: usize) -> Result<Vec<u8>, String> {
 }
 
 /// Read multiple consecutive sectors
-fn read_sectors(
-    bin_data: &[u8],
-    start_sector: usize,
-    count: usize,
-) -> Result<Vec<u8>, String> {
+fn read_sectors(bin_data: &[u8], start_sector: usize, count: usize) -> Result<Vec<u8>, String> {
     let mut data = Vec::with_capacity(count * DATA_SIZE);
     for i in 0..count {
         data.extend(read_sector(bin_data, start_sector + i)?);

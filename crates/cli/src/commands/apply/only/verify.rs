@@ -13,19 +13,13 @@ pub fn handle_verify_mode(
 
     // IPS format has no embedded checksums - skip verification
     if patch_type.name() == "International Patching System" {
-        println!(
-            "Note: IPS format does not support checksum verification (no embedded checksums)"
-        );
+        println!("Note: IPS format does not support checksum verification (no embedded checksums)");
         return Ok(());
     }
 
     // Verify source checksum
-    crate::commands::verify::verify_source(
-        original_rom,
-        patch_data,
-        patch_type,
-    )
-    .context("Source ROM checksum verification failed")?;
+    crate::commands::verify::verify_source(original_rom, patch_data, patch_type)
+        .context("Source ROM checksum verification failed")?;
 
     println!("Verification completed successfully!");
     Ok(())

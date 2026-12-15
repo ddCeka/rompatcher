@@ -7,9 +7,7 @@ use super::validate;
 /// Extract metadata from xdelta patch
 pub fn extract_metadata(patch: &[u8]) -> Result<PatchMetadata> {
     if !validate::can_handle(patch) {
-        return Err(PatchError::InvalidFormat(
-            "Not an xdelta patch".to_string(),
-        ));
+        return Err(PatchError::InvalidFormat("Not an xdelta patch".to_string()));
     }
 
     Ok(PatchMetadata::new(PatchType::Xdelta))

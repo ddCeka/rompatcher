@@ -17,11 +17,7 @@ pub fn apply(rom: &[u8], patch: &[u8]) -> Result<Vec<u8>> {
     let mut output = Vec::new();
     output
         .try_reserve_exact(header.target_size as usize)
-        .map_err(|_| {
-            PatchError::Other(
-                "Failed to allocate memory for target ROM".to_string(),
-            )
-        })?;
+        .map_err(|_| PatchError::Other("Failed to allocate memory for target ROM".to_string()))?;
     output.resize(header.target_size as usize, 0);
     let copy_len = rom.len().min(output.len());
     output[..copy_len].copy_from_slice(&rom[..copy_len]);
@@ -68,10 +64,8 @@ pub fn verify(rom: &[u8], patch: &[u8]) -> Result<()> {
             continue;
         }
 
-        let block =
-            &rom[record.offset as usize..record.offset as usize + BLOCK_SIZE];
-        let calculated_crc =
-            crc16::State::<crc16::CCITT_FALSE>::calculate(block);
+        let block = &rom[record.offset as usize..record.offset as usize + BLOCK_SIZE];
+        let calculated_crc = crc16::State::<crc16::CCITT_FALSE>::calculate(block);
 
         if calculated_crc != record.source_crc16 {
             return Err(PatchError::ChecksumMismatch {

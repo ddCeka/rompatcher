@@ -33,31 +33,24 @@ pub fn validate(patch: &[u8]) -> Result<()> {
     let mut offset = MAGIC_SIZE;
 
     // Source size
-    let (_, bytes_read) = varint::decode(&patch[offset..]).map_err(|_| {
-        PatchError::InvalidFormat("Invalid source size varint".to_string())
-    })?;
+    let (_, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid source size varint".to_string()))?;
     offset += bytes_read;
 
     // Target size
-    let (_, bytes_read) = varint::decode(&patch[offset..]).map_err(|_| {
-        PatchError::InvalidFormat("Invalid target size varint".to_string())
-    })?;
+    let (_, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid target size varint".to_string()))?;
     offset += bytes_read;
 
     // Metadata size
     let (metadata_size, bytes_read) = varint::decode(&patch[offset..])
-        .map_err(|_| {
-            PatchError::InvalidFormat(
-                "Invalid metadata size varint".to_string(),
-            )
-        })?;
+        .map_err(|_| PatchError::InvalidFormat("Invalid metadata size varint".to_string()))?;
     offset += bytes_read;
 
     // Check metadata bounds
-    let metadata_end =
-        offset.checked_add(metadata_size as usize).ok_or_else(|| {
-            PatchError::InvalidFormat("Metadata size too large".to_string())
-        })?;
+    let metadata_end = offset
+        .checked_add(metadata_size as usize)
+        .ok_or_else(|| PatchError::InvalidFormat("Metadata size too large".to_string()))?;
 
     if metadata_end > patch.len() - FOOTER_SIZE {
         return Err(PatchError::InvalidFormat(

@@ -16,10 +16,8 @@ pub fn write_patched_rom(
     // Write to temp file first, then atomic rename
     let temp_path = output_path.with_extension("tmp");
     debug!("Writing temporary output: {}", temp_path.display());
-    fs::write(&temp_path, patched_rom)
-        .context("Failed to write temporary output file")?;
-    fs::rename(&temp_path, output_path)
-        .context("Failed to finalize output file")?;
+    fs::write(&temp_path, patched_rom).context("Failed to write temporary output file")?;
+    fs::rename(&temp_path, output_path).context("Failed to finalize output file")?;
 
     println!("Successfully patched: {}", output_path.display());
     info!("ROM size: {} -> {} bytes", original_size, patched_rom.len());
@@ -37,10 +35,7 @@ pub fn write_patched_rom(
     // RetroAchievements hash check (if enabled)
     #[cfg(feature = "retroachievements")]
     {
-        crate::utils::retroachievements::check_and_display(
-            patched_rom,
-            output_path,
-        );
+        crate::utils::retroachievements::check_and_display(patched_rom, output_path);
     }
 
     Ok(())

@@ -18,8 +18,7 @@ pub fn extract_metadata(patch: &[u8]) -> Result<Metadata> {
 
     let (cart_id, crc) = if let Some(n64_header) = header.n64_header {
         // Convert cart ID to string
-        let cart_id_str =
-            String::from_utf8_lossy(&n64_header.cart_id).to_string();
+        let cart_id_str = String::from_utf8_lossy(&n64_header.cart_id).to_string();
 
         // Convert CRC to hex string
         let crc_str = n64_header
@@ -60,9 +59,7 @@ mod tests {
         // N64 header
         patch.push(0x01);
         patch.extend_from_slice(b"NTE"); // Cart ID
-        patch.extend_from_slice(&[
-            0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
-        ]); // CRC
+        patch.extend_from_slice(&[0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08]); // CRC
         patch.extend_from_slice(&[0u8; N64_PAD_LEN]);
 
         // Output size

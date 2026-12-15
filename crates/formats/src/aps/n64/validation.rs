@@ -11,9 +11,7 @@ pub fn validate_source_rom(rom: &[u8], n64_header: &N64Header) -> bool {
     }
 
     // Validate cart ID
-    if rom[N64_CART_ID_OFFSET..N64_CART_ID_OFFSET + N64_CART_ID_LEN]
-        != n64_header.cart_id
-    {
+    if rom[N64_CART_ID_OFFSET..N64_CART_ID_OFFSET + N64_CART_ID_LEN] != n64_header.cart_id {
         return false;
     }
 

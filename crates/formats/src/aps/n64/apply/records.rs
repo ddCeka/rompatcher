@@ -64,10 +64,7 @@ pub fn process_simple(
 }
 
 /// Parse record header and return (offset, length)
-pub fn parse_record_header(
-    patch: &[u8],
-    offset: &mut usize,
-) -> Result<(usize, u8)> {
+pub fn parse_record_header(patch: &[u8], offset: &mut usize) -> Result<(usize, u8)> {
     if *offset + 5 > patch.len() {
         return Err(PatchError::UnexpectedEof(
             "Incomplete record header".to_string(),

@@ -10,8 +10,7 @@ pub struct ApsPatcher;
 
 impl PatchFormat for ApsPatcher {
     fn can_handle(data: &[u8]) -> bool {
-        n64::ApsN64Patcher::can_handle(data)
-            || gba::ApsGbaPatcher::can_handle(data)
+        n64::ApsN64Patcher::can_handle(data) || gba::ApsGbaPatcher::can_handle(data)
     }
 
     fn apply(&self, rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {

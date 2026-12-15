@@ -21,9 +21,7 @@ fn test_zelda_oot_spanish_patch() {
         Ok(data) => data,
         Err(_) => {
             println!("Skipping test: ROM file not found at {:?}", rom_path);
-            println!(
-                "Download: The Legend of Zelda: Ocarina of Time (USA).z64"
-            );
+            println!("Download: The Legend of Zelda: Ocarina of Time (USA).z64");
             return;
         }
     };
@@ -48,8 +46,7 @@ fn test_zelda_oot_spanish_patch() {
     ApsN64Patcher::validate(&patch).expect("Patch validation failed");
 
     // Extract and verify metadata
-    let metadata =
-        ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = ApsN64Patcher::metadata(&patch).expect("Failed to extract metadata");
     println!("Target size: {:?}", metadata.target_size);
 
     // Verify source ROM with N64 header
@@ -96,8 +93,6 @@ fn test_rom_file_exists() {
         );
     } else {
         println!("ROM file not found at {:?}", rom_path);
-        println!(
-            "This is expected if you haven't downloaded the base ROM yet."
-        );
+        println!("This is expected if you haven't downloaded the base ROM yet.");
     }
 }

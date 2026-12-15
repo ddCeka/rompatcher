@@ -27,35 +27,19 @@ pub fn apply(rom: &[u8], patch: &[u8]) -> Result<Vec<u8>> {
     let mut output = Vec::new();
     output
         .try_reserve_exact(header.output_size as usize)
-        .map_err(|_| {
-            PatchError::Other(
-                "Failed to allocate memory for target ROM".to_string(),
-            )
-        })?;
+        .map_err(|_| PatchError::Other("Failed to allocate memory for target ROM".to_string()))?;
     output.resize(header.output_size as usize, 0);
 
     let copy_len = rom.len().min(output.len());
     output[..copy_len].copy_from_slice(&rom[..copy_len]);
 
     while offset < patch.len() {
-        let (record_offset, length) =
-            records::parse_record_header(patch, &mut offset)?;
+        let (record_offset, length) = records::parse_record_header(patch, &mut offset)?;
 
         if length == RECORD_RLE {
-            records::process_rle(
-                patch,
-                &mut offset,
-                record_offset,
-                &mut output,
-            )?;
+            records::process_rle(patch, &mut offset, record_offset, &mut output)?;
         } else {
-            records::process_simple(
-                patch,
-                &mut offset,
-                record_offset,
-                length,
-                &mut output,
-            )?;
+            records::process_simple(patch, &mut offset, record_offset, length, &mut output)?;
         }
     }
 

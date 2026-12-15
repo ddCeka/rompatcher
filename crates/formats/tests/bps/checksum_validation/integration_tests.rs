@@ -36,8 +36,7 @@ fn test_samurai_kid_patch() {
     BpsPatcher::validate(&patch).expect("Patch validation failed");
 
     // Extract and verify metadata
-    let metadata =
-        BpsPatcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = BpsPatcher::metadata(&patch).expect("Failed to extract metadata");
     println!("Source size: {:?}", metadata.source_size);
     println!("Target size: {:?}", metadata.target_size);
 

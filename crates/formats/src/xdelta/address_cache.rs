@@ -77,8 +77,7 @@ pub fn decode_address(
         address = here - stream.read_7bit_encoded_int()?;
     } else if (mode as usize - 2) < cache.near_size() {
         // Near cache
-        address = cache.get_near((mode as usize) - 2)
-            + stream.read_7bit_encoded_int()?;
+        address = cache.get_near((mode as usize) - 2) + stream.read_7bit_encoded_int()?;
     } else {
         // Same cache
         let m = (mode as usize) - (2 + cache.near_size());

@@ -22,40 +22,20 @@ pub fn compute_nds_hash(rom: &[u8]) -> Result<String, String> {
     let header = &rom[0..HEADER_SIZE];
 
     // ARM9 boot code: offset at 0x20 (4 bytes LE), size at 0x2C (4 bytes LE)
-    let arm9_offset = u32::from_le_bytes([
-        header[0x20],
-        header[0x21],
-        header[0x22],
-        header[0x23],
-    ]) as usize;
-    let arm9_size = u32::from_le_bytes([
-        header[0x2C],
-        header[0x2D],
-        header[0x2E],
-        header[0x2F],
-    ]) as usize;
+    let arm9_offset =
+        u32::from_le_bytes([header[0x20], header[0x21], header[0x22], header[0x23]]) as usize;
+    let arm9_size =
+        u32::from_le_bytes([header[0x2C], header[0x2D], header[0x2E], header[0x2F]]) as usize;
 
     // ARM7 boot code: offset at 0x30 (4 bytes LE), size at 0x3C (4 bytes LE)
-    let arm7_offset = u32::from_le_bytes([
-        header[0x30],
-        header[0x31],
-        header[0x32],
-        header[0x33],
-    ]) as usize;
-    let arm7_size = u32::from_le_bytes([
-        header[0x3C],
-        header[0x3D],
-        header[0x3E],
-        header[0x3F],
-    ]) as usize;
+    let arm7_offset =
+        u32::from_le_bytes([header[0x30], header[0x31], header[0x32], header[0x33]]) as usize;
+    let arm7_size =
+        u32::from_le_bytes([header[0x3C], header[0x3D], header[0x3E], header[0x3F]]) as usize;
 
     // Icon/title offset at 0x68 (4 bytes LE)
-    let icon_offset = u32::from_le_bytes([
-        header[0x68],
-        header[0x69],
-        header[0x6A],
-        header[0x6B],
-    ]) as usize;
+    let icon_offset =
+        u32::from_le_bytes([header[0x68], header[0x69], header[0x6A], header[0x6B]]) as usize;
 
     // Validate offsets
     if arm9_offset + arm9_size > rom.len() {
@@ -84,9 +64,7 @@ pub fn compute_nds_hash(rom: &[u8]) -> Result<String, String> {
     }
 
     // Build hash buffer: header + ARM9 + ARM7 + icon/title
-    let mut buffer = Vec::with_capacity(
-        HEADER_SIZE + arm9_size + arm7_size + ICON_TITLE_SIZE,
-    );
+    let mut buffer = Vec::with_capacity(HEADER_SIZE + arm9_size + arm7_size + ICON_TITLE_SIZE);
     buffer.extend_from_slice(header);
     buffer.extend_from_slice(&rom[arm9_offset..arm9_offset + arm9_size]);
     buffer.extend_from_slice(&rom[arm7_offset..arm7_offset + arm7_size]);

@@ -16,9 +16,12 @@ pub struct ActionContext<'a> {
 impl<'a> ActionContext<'a> {
     #[inline]
     pub fn check_growth(&self, length: usize) -> Result<()> {
-        if self.target.len().checked_add(length).ok_or_else(|| {
-            PatchError::Other("Target size overflow".to_string())
-        })? > self.expected_target_size
+        if self
+            .target
+            .len()
+            .checked_add(length)
+            .ok_or_else(|| PatchError::Other("Target size overflow".to_string()))?
+            > self.expected_target_size
         {
             return Err(PatchError::InvalidFormat(format!(
                 "Target size exceeded detected: {} > expected {}",

@@ -4,8 +4,8 @@ use crate::xdelta::{
     address_cache::{AddressCache, decode_address},
     code_table::get_default_code_table,
     constants::{
-        VCD_ADD, VCD_APPHEADER, VCD_CODETABLE, VCD_COPY, VCD_DECOMPRESS,
-        VCD_NOOP, VCD_RUN, VCD_SOURCE, VCD_TARGET,
+        VCD_ADD, VCD_APPHEADER, VCD_CODETABLE, VCD_COPY, VCD_DECOMPRESS, VCD_NOOP, VCD_RUN,
+        VCD_SOURCE, VCD_TARGET,
     },
     headers::{WindowHeader, calculate_target_size},
     parser::VcdiffParser,
@@ -66,17 +66,12 @@ pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
         let win_header = WindowHeader::decode(&mut parser)?;
 
         let add_run_data_offset = parser.position();
-        let instructions_offset =
-            add_run_data_offset + win_header.add_run_data_length;
-        let addresses_offset =
-            instructions_offset + win_header.instructions_length;
+        let instructions_offset = add_run_data_offset + win_header.add_run_data_length;
+        let addresses_offset = instructions_offset + win_header.instructions_length;
 
-        let mut add_run_stream =
-            VcdiffParser::new_at_offset(patch, add_run_data_offset);
-        let mut inst_stream =
-            VcdiffParser::new_at_offset(patch, instructions_offset);
-        let mut addr_stream =
-            VcdiffParser::new_at_offset(patch, addresses_offset);
+        let mut add_run_stream = VcdiffParser::new_at_offset(patch, add_run_data_offset);
+        let mut inst_stream = VcdiffParser::new_at_offset(patch, instructions_offset);
+        let mut addr_stream = VcdiffParser::new_at_offset(patch, addresses_offset);
 
         let mut add_run_data_index: u64 = 0;
 
@@ -113,8 +108,7 @@ pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
                         add_run_data_index += size;
                     }
                     VCD_COPY => {
-                        let here_val =
-                            add_run_data_index + win_header.source_length;
+                        let here_val = add_run_data_index + win_header.source_length;
                         let addr = decode_address(
                             &mut cache,
                             &mut addr_stream,
@@ -138,8 +132,7 @@ pub fn apply_patch(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
                             }
                         } else {
                             // Address in current target window
-                            abs_addr = target_window_position
-                                + (addr - win_header.source_length);
+                            abs_addr = target_window_position + (addr - win_header.source_length);
                             use_source = false;
                         }
 

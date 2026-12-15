@@ -7,10 +7,8 @@ fn main() {
 }
 
 // We use the existing test file for benchmarking
-const PATCH_BYTES: &[u8] =
-    include_bytes!("../../../test_files/xdelta/patch.xdelta");
-const ROM_BYTES: &[u8] =
-    include_bytes!("../../../test_files/xdelta/test.rom.nds");
+const PATCH_BYTES: &[u8] = include_bytes!("../../../test_files/xdelta/patch.xdelta");
+const ROM_BYTES: &[u8] = include_bytes!("../../../test_files/xdelta/test.rom.nds");
 
 #[divan::bench]
 fn xdelta_validate(bencher: Bencher) {
@@ -26,7 +24,6 @@ fn xdelta_apply(bencher: Bencher) {
         let mut rom = ROM_BYTES.to_vec(); // Clone to make it mutable
         // Ignore result as we expect failure or partial success depending on patch
         // content
-        let _ = XdeltaPatcher
-            .apply(divan::black_box(&mut rom), divan::black_box(PATCH_BYTES));
+        let _ = XdeltaPatcher.apply(divan::black_box(&mut rom), divan::black_box(PATCH_BYTES));
     });
 }

@@ -11,17 +11,13 @@ use rompatcher_core::{PatchError, Result};
 pub fn target_copy(ctx: &mut ActionContext, length: usize) -> Result<()> {
     ctx.check_growth(length)?;
     let (data, bytes_read) = varint::decode(&ctx.patch[*ctx.offset..])
-        .map_err(|_| {
-            PatchError::InvalidFormat("Invalid TargetCopy offset".to_string())
-        })?;
+        .map_err(|_| PatchError::InvalidFormat("Invalid TargetCopy offset".to_string()))?;
     *ctx.offset += bytes_read;
 
     *ctx.target_relative_offset += decode_signed_delta(data);
 
     // Only check that START position is valid - target grows as we copy (RLE)
-    if *ctx.target_relative_offset < 0
-        || *ctx.target_relative_offset as usize >= ctx.target.len()
-    {
+    if *ctx.target_relative_offset < 0 || *ctx.target_relative_offset as usize >= ctx.target.len() {
         return Err(PatchError::InvalidFormat(
             "TargetCopy offset out of bounds".to_string(),
         ));

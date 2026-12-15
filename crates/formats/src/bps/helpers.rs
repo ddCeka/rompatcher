@@ -9,29 +9,21 @@ use rompatcher_core::{PatchError, Result};
 pub fn parse_header(patch: &[u8]) -> Result<(u64, u64, usize)> {
     let mut offset = MAGIC_SIZE;
 
-    let (source_size, bytes_read) =
-        varint::decode(&patch[offset..]).map_err(|_| {
-            PatchError::InvalidFormat("Invalid source size".to_string())
-        })?;
+    let (source_size, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid source size".to_string()))?;
     offset += bytes_read;
 
-    let (target_size, bytes_read) =
-        varint::decode(&patch[offset..]).map_err(|_| {
-            PatchError::InvalidFormat("Invalid target size".to_string())
-        })?;
+    let (target_size, bytes_read) = varint::decode(&patch[offset..])
+        .map_err(|_| PatchError::InvalidFormat("Invalid target size".to_string()))?;
     offset += bytes_read;
 
     let (metadata_size, bytes_read) = varint::decode(&patch[offset..])
-        .map_err(|_| {
-            PatchError::InvalidFormat("Invalid metadata size".to_string())
-        })?;
+        .map_err(|_| PatchError::InvalidFormat("Invalid metadata size".to_string()))?;
 
     offset = offset
         .checked_add(bytes_read)
         .and_then(|o| o.checked_add(metadata_size as usize))
-        .ok_or_else(|| {
-            PatchError::InvalidFormat("Metadata size too large".to_string())
-        })?;
+        .ok_or_else(|| PatchError::InvalidFormat("Metadata size too large".to_string()))?;
 
     Ok((source_size, target_size, offset))
 }

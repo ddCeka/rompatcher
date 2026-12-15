@@ -27,8 +27,7 @@ pub fn load_rom_with_checksum(rom_path: &Path) -> Result<Vec<u8>> {
 /// Load patch file and display its checksum
 pub fn load_patch_with_checksum(patch_path: &Path) -> Result<Vec<u8>> {
     println!("Loading patch: {}", patch_path.display());
-    let patch_data =
-        fs::read(patch_path).context("Failed to read patch file")?;
+    let patch_data = fs::read(patch_path).context("Failed to read patch file")?;
 
     debug!("Patch size: {} bytes", patch_data.len());
 

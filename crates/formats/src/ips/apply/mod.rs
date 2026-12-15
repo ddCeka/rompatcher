@@ -22,8 +22,7 @@ pub fn apply(rom: &mut Vec<u8>, patch: &[u8]) -> Result<()> {
             return Ok(());
         }
 
-        offset =
-            records::apply_record(rom, patch, offset, record_offset as usize)?;
+        offset = records::apply_record(rom, patch, offset, record_offset as usize)?;
     }
 
     Err(PatchError::InvalidFormat("Missing EOF marker".to_string()))

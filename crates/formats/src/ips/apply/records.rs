@@ -78,8 +78,7 @@ fn apply_normal_record(
     }
 
     ensure_rom_size(rom, record_offset + size);
-    rom[record_offset..record_offset + size]
-        .copy_from_slice(&patch[offset..offset + size]);
+    rom[record_offset..record_offset + size].copy_from_slice(&patch[offset..offset + size]);
 
     Ok(offset + size)
 }

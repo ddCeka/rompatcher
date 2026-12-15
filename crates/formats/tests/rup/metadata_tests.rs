@@ -11,8 +11,7 @@ fn test_metadata_from_real_patch() {
         return;
     }
     let patch = fs::read(patch_path).expect("Failed to read RUP patch");
-    let metadata =
-        RupPatcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = RupPatcher::metadata(&patch).expect("Failed to extract metadata");
 
     assert_eq!(metadata.patch_type, rompatcher_core::PatchType::Rup);
     assert!(metadata.source_size.is_some());
@@ -26,8 +25,7 @@ fn test_metadata_has_extra_fields() {
         return;
     }
     let patch = fs::read(patch_path).expect("Failed to read RUP patch");
-    let metadata =
-        RupPatcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = RupPatcher::metadata(&patch).expect("Failed to extract metadata");
 
     // RUP patches can have author, title, version, etc.
     assert!(!metadata.extra.is_empty(), "RUP should have extra metadata");

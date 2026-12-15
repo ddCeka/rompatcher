@@ -41,9 +41,7 @@ fn test_rom_file_exists() {
         );
     } else {
         println!("ROM file not found at {:?}", rom_path);
-        println!(
-            "This is expected if you haven't downloaded the base ROM yet."
-        );
+        println!("This is expected if you haven't downloaded the base ROM yet.");
     }
 }
 
@@ -75,8 +73,7 @@ fn test_gba_translation_patch() {
 
     ApsGbaPatcher::validate(&patch).expect("Patch validation failed");
 
-    let metadata =
-        ApsGbaPatcher::metadata(&patch).expect("Failed to extract metadata");
+    let metadata = ApsGbaPatcher::metadata(&patch).expect("Failed to extract metadata");
     println!("Source size: {:?}", metadata.source_size);
     println!("Target size: {:?}", metadata.target_size);
 

@@ -14,8 +14,8 @@ use super::iso9660::{Iso9660Reader, resolve_image_path};
 /// Compute RetroAchievements hash for a PS2 disc image
 pub fn compute_ps2_hash(path: &Path) -> Result<String, String> {
     let image_path = resolve_image_path(path)?;
-    let image_data = std::fs::read(&image_path)
-        .map_err(|e| format!("Failed to read image: {}", e))?;
+    let image_data =
+        std::fs::read(&image_path).map_err(|e| format!("Failed to read image: {}", e))?;
 
     let iso = Iso9660Reader::new(&image_data)?;
 
